@@ -63,7 +63,7 @@ graph TD
     classDef hw fill:#e0e0e0,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
 
     class Main,MV,MS,MB,MD app;
-    class VIPD,SPW,DPVA,BZ3 logic;
-    class UART,HAL_UART,HAL_SPW,HAL_MKIO,HAL_TIME hal;
+    class VIPD,SPW,DPVA,BZ3, UART logic;
+    class HAL_UART,HAL_SPW,HAL_MKIO,HAL_TIME hal;
     class HW_UART,HW_SPW,HW_MKIO hw;
 ```
