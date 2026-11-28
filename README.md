@@ -6,29 +6,33 @@ Test WI-FI connection attempt № 01
 Test WI-FI connection attempt № 02
 ```mermaid
 graph TD
-    subgraph Top Layer
+    subgraph Application Layer
         Main[main.c]
-        MV[main_vipd]
-        MS[main_oprtv_ctrl]
-        MB[main_bzip3]
-        MD[dpva_control]
+        MV[main_vipd.c]
+        MS[main_oprtv_ctrl.c]
+        MB[main_bzip3.c]
+        MD[dpva_control.c]
     end
 
-    subgraph Logic Layer
+    subgraph Business Logic Layer
         VIPD[vipd.c]
         SPW[my_spw.c]
         DPVA[dpva_parser.c]
         BZ3[bzip3.h]
     end
 
-    subgraph Driver Layer
+    subgraph Hardware Abstraction Layer / Drivers
         UART[my_uart.c]
-        SPW_D[spw1906]
-        MKIO[dpva_mkio]
+        HAL_UART[apbuart.h]
+        HAL_SPW[spw1906.h]
+        HAL_MKIO[dpva_mkio.h]
+        HAL_TIME[ic1906/timeout_q.h]
     end
 
-    subgraph RTOS Layer
-        OS[ic1906 Kernel]
+    subgraph Hardware
+        HW_UART((UART Controller))
+        HW_SPW((SpaceWire Controller))
+        HW_MKIO((MKIO Controller))
     end
 
     Main --> MV
@@ -42,21 +46,24 @@ graph TD
     MB --> BZ3
 
     VIPD --> UART
-    SPW --> SPW_D
-    DPVA --> MKIO
-
-    UART --> OS
-    SPW --> OS
-    MKIO --> OS
+    UART --> HAL_UART
     
+    SPW --> HAL_SPW
+    SPW --> HAL_TIME
+    DPVA --> HAL_MKIO
+
+    HAL_UART --> HW_UART
+    HAL_SPW --> HW_SPW
+    HAL_MKIO --> HW_MKIO
+
     classDef default fill:#f9f9f9,stroke:#333,stroke-width:1px;
     classDef app fill:#d4e157,stroke:#333;
     classDef logic fill:#4fc3f7,stroke:#333;
-    classDef driver fill:#ffb74d,stroke:#333;
-    classDef os fill:#e57373,stroke:#333;
+    classDef hal fill:#ffb74d,stroke:#333;
+    classDef hw fill:#e0e0e0,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
 
     class Main,MV,MS,MB,MD app;
     class VIPD,SPW,DPVA,BZ3 logic;
-    class UART,SPW_D,MKIO driver;
-    class OS os;
+    class UART,HAL_UART,HAL_SPW,HAL_MKIO,HAL_TIME hal;
+    class HW_UART,HW_SPW,HW_MKIO hw;
 ```
