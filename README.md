@@ -16,13 +16,13 @@ graph TD
 
     subgraph Main Logic Layer
         VIPD[vipd.c]
+        UART[my_uart.c]
         SPW[my_spw.c]
         DPVA[dpva_parser.c]
         BZ3[bzip3.h]
     end
 
     subgraph Hardware Abstraction Layer / Drivers
-        UART[my_uart.c]
         HAL_UART[apbuart.h]
         HAL_SPW[spw1906.h]
         HAL_MKIO[dpva_mkio.h]
