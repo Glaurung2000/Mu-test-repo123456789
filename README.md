@@ -23,10 +23,10 @@ graph TD
     end
 
     subgraph Hardware Abstraction Layer / Drivers
-        HAL_UART[apbuart.h]
-        HAL_SPW[spw1906.h]
-        HAL_MKIO[dpva_mkio.h]
-        HAL_TIME[ic1906/timeout_q.h]
+        IC1906_UART[apbuart.h]
+        IC1906_SPW[spw1906.h]
+        IC1906_MKIO[dpva_mkio.h]
+        IC1906_TIME[ic1906/timeout_q.h]
     end
 
     subgraph Hardware
@@ -63,7 +63,7 @@ graph TD
     classDef hw fill:#e0e0e0,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
 
     class Main,MV,MS,MB,MD app;
-    class VIPD,SPW,DPVA,BZ3, UART logic;
-    class HAL_UART,HAL_SPW,HAL_MKIO,HAL_TIME hal;
+    class VIPD,SPW,DPVA,BZ3,UART logic;
+    class IC1906_UART,IC1906_SPW,IC1906_MKIO,IC1906_TIME hal;
     class HW_UART,HW_SPW,HW_MKIO hw;
 ```
