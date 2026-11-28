@@ -14,7 +14,7 @@ graph TD
         MD[dpva_control.c]
     end
 
-    subgraph Business Logic Layer
+    subgraph Main Logic Layer
         VIPD[vipd.c]
         SPW[my_spw.c]
         DPVA[dpva_parser.c]
