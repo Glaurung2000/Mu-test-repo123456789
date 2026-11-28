@@ -10,8 +10,8 @@ graph TD
         Main[main.c]
         MV[main_vipd.c]
         MS[main_oprtv_ctrl.c]
-        MB[main_bzip3.c]
         MD[dpva_control.c]
+        MB[main_bzip3.c]
     end
 
     subgraph Main Logic Layer
