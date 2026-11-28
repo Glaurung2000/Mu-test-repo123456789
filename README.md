@@ -52,9 +52,9 @@ graph TD
     SPW --> IC1906_TIME
     DPVA --> IC1906_MKIO
 
-    HAL_UART --> HW_UART
-    HAL_SPW --> HW_SPW
-    HAL_MKIO --> HW_MKIO
+    IC1906_UART --> HW_UART
+    IC1906_SPW --> HW_SPW
+    IC1906_MKIO --> HW_MKIO
 
     classDef default fill:#f9f9f9,stroke:#333,stroke-width:1px;
     classDef app fill:#d4e157,stroke:#333;
