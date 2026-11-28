@@ -6,7 +6,7 @@ Test WI-FI connection attempt № 01
 Test WI-FI connection attempt № 02
 ```mermaid
 graph TD
-    subgraph Application Layer
+    subgraph Top Layer
         Main[main.c]
         MV[main_vipd]
         MS[main_oprtv_ctrl]
@@ -14,7 +14,7 @@ graph TD
         MD[dpva_control]
     end
 
-    subgraph Business Logic Layer
+    subgraph Logic Layer
         VIPD[vipd.c]
         SPW[my_spw.c]
         DPVA[dpva_parser.c]
@@ -47,6 +47,7 @@ graph TD
 
     UART --> OS
     SPW --> OS
+    MKIO --> OS
     
     classDef default fill:#f9f9f9,stroke:#333,stroke-width:1px;
     classDef app fill:#d4e157,stroke:#333;
