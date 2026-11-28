@@ -46,11 +46,11 @@ graph TD
     MB --> BZ3
 
     VIPD --> UART
-    UART --> HAL_UART
+    UART --> IC1906_UART
     
-    SPW --> HAL_SPW
-    SPW --> HAL_TIME
-    DPVA --> HAL_MKIO
+    SPW --> IC1906_SPW
+    SPW --> IC1906_TIME
+    DPVA --> IC1906_MKIO
 
     HAL_UART --> HW_UART
     HAL_SPW --> HW_SPW
